@@ -17,11 +17,10 @@ jobs:
       - name: Build
         working-directory: Neat-main/android
         run: |
-          xmake f -P . -p android -a arm64-v8a -m release --ndk="${{ steps.ndk.outputs.ndk-path }}" -y
+          xmake f -P . -p android -a arm64-v8a -m release --ndk="${{ steps.ndk.outputs.ndk-path }}" --ndk_sdkver=28 --ndk_stdcxx=c++_shared -y
           xmake -P . -y
       - run: cp "$(find Neat-main/android/build -name Neat.mcmod -print -quit)" Neat.levipack
       - uses: actions/upload-artifact@v4
         with:
           name: Neat-levipack
           path: Neat.levipack
-        
