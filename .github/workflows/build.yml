@@ -1,0 +1,27 @@
+name: Build Neat
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q Neat-horse-speed.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: xmake-io/github-action-setup-xmake@v1
+      - uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r28c
+      - name: Build
+        working-directory: Neat-main/android
+        run: |
+          xmake f -P . -p android -a arm64-v8a -m release --ndk="${{ steps.ndk.outputs.ndk-path }}" -y
+          xmake -P . -y
+      - run: cp "$(find Neat-main/android/build -name Neat.mcmod -print -quit)" Neat.levipack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Neat-levipack
+          path: Neat.levipack
+        
