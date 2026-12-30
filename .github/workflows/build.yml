@@ -24,3 +24,16 @@ jobs:
         with:
           name: Neat-levipack
           path: Neat.levipack
+      # why: need the mod menu header to write the toggle without guessing
+      - name: Collect preloader headers
+        if: always()
+        run: |
+          dir="$(find "$HOME/.xmake/packages/p/preloader" -type d -path '*include/pl' -print -quit)"
+          test -n "$dir" || { echo "preloader headers not found"; exit 1; }
+          cp -r "$dir" preloader-headers
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preloader-headers
+          path: preloader-headers
+          if-no-files-found: error
