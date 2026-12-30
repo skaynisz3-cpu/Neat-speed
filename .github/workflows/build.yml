@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q Neat-horse-speed.zip
+      - run: unzip -q Neat-v1.levipack
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
